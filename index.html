@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>İyi ki Doğdun Aşkım</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at top left, #ffcccc, #ff4d4d);
+            font-family: 'Great Vibes', cursive;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            padding-top: 50px;
+        }
+        .cake img {
+            width: 200px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .cake img:hover {
+            transform: scale(1.1);
+        }
+        .cake p {
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        .hidden {
+            display: none;
+        }
+        .photo {
+            width: 320px;
+            border: 6px solid white;
+            border-radius: 22px;
+            margin-top: 25px;
+        }
+        .text {
+            font-size: 34px;
+            margin-top: 25px;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+        }
+        #message2 {
+            animation-delay: 2s;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        .heart {
+            position: fixed;
+            width: 22px;
+            height: 22px;
+            background: pink;
+            transform: rotate(45deg);
+            animation: rise 4s ease-in infinite;
+            z-index: 1000;
+        }
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: pink;
+            border-radius: 50%;
+        }
+        .heart::before {
+            top: -11px;
+            left: 0;
+        }
+        .heart::after {
+            left: -11px;
+            top: 0;
+        }
+        @keyframes rise {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(45deg);
+                opacity: 0;
+            }
+        }
+        .stars::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: transparent url('https://i.ibb.co/Qf1yk8p/stars.gif') repeat;
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <div class="cake" onclick="startSurprise()">
+            <img src="img/heart_cake_3d.png" alt="Doğum Günü Pastası">
+            <p>Pastaya tıkla 💝</p>
+        </div>
+        <div class="content hidden" id="surpriseContent">
+            <img src="img/us_bright.jpg" class="photo" alt="Biz">
+            <div class="text" id="message1">İyi ki doğdun aşkım 💖</div>
+            <div class="text" id="message2">Seni çok seviyorum!</div>
+        </div>
+    </div>
+    <script>
+        function startSurprise() {
+            document.querySelector('.cake').style.display = 'none';
+            const content = document.getElementById('surpriseContent');
+            content.classList.remove('hidden');
+            showHearts();
+            startLoveRain();
+        }
+
+        function showHearts() {
+            for (let i = 0; i < 50; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.top = Math.random() * 100 + "vh";
+            heart.style.background = "hsl(" + (Math.random() * 360) + ", 100%, 75%)";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }
+
+        function startLoveRain() {
+            let loveInterval = setInterval(() => {
+                const msg = document.createElement('div');
+                msg.innerText = "Seni Seviyorum ❤️";
+                msg.style.position = "fixed";
+                msg.style.left = Math.random() * 100 + "vw";
+                msg.style.top = "-50px";
+                msg.style.fontSize = "20px";
+                msg.style.color = "white";
+                msg.style.animation = "rain 4s linear forwards";
+                msg.style.fontFamily = "'Great Vibes', cursive";
+                document.body.appendChild(msg);
+                setTimeout(() => msg.remove(), 4000);
+            }, 300);
+            setTimeout(() => clearInterval(loveInterval), 5000);
+        }
+    </script>
+</body>
+</html>
